@@ -170,6 +170,9 @@ struct AccountRow: View {
                 windowRow("5h", account.utilization5h, account.reset5h)
                 windowRow("7d", account.utilization7d, account.reset7d)
                 windowRow("7d Fable", account.utilization7dOi, account.reset7dOi)
+                ForEach(account.quotaBuckets ?? [], id: \.label) { bucket in
+                    windowRow(bucketLabel(bucket.label), bucket.utilization, bucket.resetEpoch)
+                }
             }
             .padding(.leading, 14)
         }
@@ -192,6 +195,12 @@ struct AccountRow: View {
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    /// "Claude + GPT Models · weekly" -> "Claude + GPT · weekly", so the label
+    /// column stays narrow enough for the fixed 400pt popover.
+    private func bucketLabel(_ label: String) -> String {
+        label.replacingOccurrences(of: " Models", with: "")
     }
 
     // Color plus an always-present text label, so state never relies on

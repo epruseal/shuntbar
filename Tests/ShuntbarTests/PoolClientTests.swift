@@ -133,6 +133,33 @@ final class PoolClientTests: XCTestCase {
         XCTAssertNil(account.cooldownSecsRemaining)
         XCTAssertNil(account.status)
         XCTAssertNil(account.plan)
+        XCTAssertNil(account.quotaBuckets)
+    }
+
+    func testDecodesQuotaBuckets() throws {
+        // Shape of a live antigravity_oauth account: the 5h/7d fields are
+        // null and the usage rides in quota_buckets as a remaining fraction.
+        let json = """
+        {"providers":[{"provider":"antigravity","auth":"antigravity_oauth","accounts":[
+            {"name":"agy","priority":100,"disabled":false,"available":true,
+             "near_quota":false,"has_state":true,"utilization_5h":null,"utilization_7d":null,
+             "quota_buckets":[
+                {"label":"Gemini Models · 5h","remaining":0.6673,"reset_time":"2026-11-30T07:30:00Z"},
+                {"label":"Gemini Models · weekly","remaining":0.916,"reset_time":"2026-12-04T05:00:00.123Z"},
+                {"label":"Claude + GPT Models · 5h","remaining":1.0},
+                {"label":"Claude + GPT Models · weekly","remaining":null,"reset_time":null}
+             ]}
+        ]}]}
+        """
+        let pool = try JSONDecoder().decode(PoolResponse.self, from: Data(json.utf8))
+        let buckets = try XCTUnwrap(pool.providers[0].accounts[0].quotaBuckets)
+        XCTAssertEqual(buckets.count, 4)
+        XCTAssertEqual(buckets[0].utilization!, 0.3327, accuracy: 1e-9)
+        XCTAssertEqual(buckets[0].resetEpoch, 1_796_023_800)
+        XCTAssertEqual(buckets[1].resetEpoch, 1_796_360_400)
+        XCTAssertEqual(buckets[2].utilization, 0)
+        XCTAssertNil(buckets[2].resetEpoch)
+        XCTAssertNil(buckets[3].utilization)
     }
 
     func testPoolURLValidation() {

@@ -38,9 +38,13 @@ struct Account: Decodable, Equatable {
     /// The `7d_oi` window is the Fable-scoped weekly limit.
     let utilization7dOi: Double?
     let reset7dOi: Int?
+    /// Provider-native windows that do not fit the 5h/7d fields, e.g. the
+    /// Antigravity model-family pools. Display-only on the server side.
+    let quotaBuckets: [QuotaBucket]?
 
     enum CodingKeys: String, CodingKey {
         case name, priority, disabled, available, status, plan
+        case quotaBuckets = "quota_buckets"
         case nearQuota = "near_quota"
         case hasState = "has_state"
         case cooldownSecsRemaining = "cooldown_secs_remaining"
@@ -52,6 +56,35 @@ struct Account: Decodable, Equatable {
         case reset7d = "reset_7d"
         case utilization7dOi = "utilization_7d_oi"
         case reset7dOi = "reset_7d_oi"
+    }
+}
+
+/// One entry of shunt's `quota_buckets` (src/accounts.rs QuotaBucketSnapshot).
+struct QuotaBucket: Decodable, Equatable {
+    /// Server-made label, e.g. "Claude + GPT Models · weekly".
+    let label: String
+    /// Fraction of the window still unused (1.0 = untouched), unlike the
+    /// `utilization_*` fields, which report the used fraction.
+    let remaining: Double?
+    /// RFC 3339 timestamp; absent while a window is untouched.
+    let resetTime: String?
+
+    enum CodingKeys: String, CodingKey {
+        case label, remaining
+        case resetTime = "reset_time"
+    }
+
+    var utilization: Double? { remaining.map { 1 - $0 } }
+
+    /// `resetTime` as Unix seconds, or nil when absent or unparsable.
+    var resetEpoch: Int? {
+        guard let resetTime else { return nil }
+        let plain = ISO8601DateFormatter()
+        let fractional = ISO8601DateFormatter()
+        fractional.formatOptions.insert(.withFractionalSeconds)
+        guard let date = plain.date(from: resetTime) ?? fractional.date(from: resetTime)
+        else { return nil }
+        return Int(date.timeIntervalSince1970)
     }
 }
 
