@@ -31,7 +31,7 @@ enum DebugLaunch {
     }
 }
 
-/// Draws the widget's small and medium layouts with an entry from
+/// Draws the widget's small, medium and Lock Screen layouts with an entry from
 /// `PoolLoader`, the same loader and view the widget extension uses. It
 /// shows the error and unconfigured layouts without editing the home screen.
 struct WidgetPreviewScreen: View {
@@ -43,6 +43,7 @@ struct WidgetPreviewScreen: View {
                 if let entry {
                     tile("systemSmall", entry: entry, family: .systemSmall, size: CGSize(width: 170, height: 170))
                     tile("systemMedium", entry: entry, family: .systemMedium, size: CGSize(width: 364, height: 170))
+                    lockScreenTile(entry)
                 } else {
                     ProgressView()
                 }
@@ -67,6 +68,22 @@ struct WidgetPreviewScreen: View {
                 .clipped()
                 .background(.background, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             Text(name)
+                .font(.caption)
+                .foregroundStyle(.white)
+        }
+    }
+
+    /// The Lock Screen size, drawn in one tint on a dark background as the
+    /// Lock Screen does.
+    private func lockScreenTile(_ entry: PoolEntry) -> some View {
+        VStack(spacing: 6) {
+            PoolWidgetContent(entry: entry, family: .accessoryRectangular)
+                .foregroundStyle(.white)
+                .frame(width: 170, height: 76)
+                .clipped()
+                .padding(8)
+                .background(.black.opacity(0.35), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            Text("accessoryRectangular")
                 .font(.caption)
                 .foregroundStyle(.white)
         }
