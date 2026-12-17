@@ -19,8 +19,8 @@ public final class PoolStore {
     public typealias Fetch = @Sendable (_ host: String, _ token: String) async throws -> PoolResponse
     public typealias LoadToken = @Sendable () -> String?
 
-    public static let hostKey = "host"
-    public static let intervalKey = "refreshInterval"
+    nonisolated public static let hostKey = "host"
+    nonisolated public static let intervalKey = "refreshInterval"
 
     public private(set) var state: State = .unconfigured
     public private(set) var lastUpdated: Date?

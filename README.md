@@ -51,6 +51,8 @@ from the working directory.
   rules. It builds for macOS 14 and iOS 27.2 and has no UI code.
 - `Sources/Shuntbar`: the macOS menu bar app. It depends on `ShuntCore`.
 - `Tests/ShuntCoreTests`: unit tests for `ShuntCore`.
+- `iOS/`: the iOS app and its home screen widget (see below). It depends on
+  `ShuntCore` through a local package reference.
 
 To check that `ShuntCore` still compiles for iOS (needs Xcode with the iOS
 27.2 SDK; CI does not run this step):
@@ -69,6 +71,38 @@ Click the menu bar icon, open Settings (gear button), then set:
 - **Refresh every**: polling interval (10s to 5min, default 1min)
 
 Press **Apply** to save the token and refresh immediately.
+
+## iOS app
+
+`iOS/Shuntbar.xcodeproj` holds an iOS 27.2 app and a WidgetKit extension.
+The app shows the same pool view as the menu bar app, with pull to refresh.
+The widget comes in small and medium sizes. It fetches the pool when
+WidgetKit asks for a timeline, then asks again after about 15 minutes; it
+does not poll live. Saving the settings reloads the widget at once.
+
+Settings has three fields: **Host** (for example `rpi5-claw`, or a full
+`https://` URL), **Port** (for example `3001`) and **Admin token**. A host
+without a scheme uses `http://`. Host and port live in the App Group
+`group.dev.shuntbar`; the token lives in the Keychain under the same group,
+so the widget can read both.
+
+The project has no signing team, so it builds for the simulator only:
+
+```sh
+xcodebuild -project iOS/Shuntbar.xcodeproj -scheme Shuntbar \
+  -destination 'platform=iOS Simulator,OS=27.2,name=iPhone 18 Pro' build
+```
+
+To run on a device, set a team in Xcode and change the App Group and
+bundle identifiers to ones your team owns. Debug builds accept
+`-ShuntbarScreen settings` or `-ShuntbarScreen widgets` as launch
+arguments, and the `SHUNTBAR_SEED_HOST`, `SHUNTBAR_SEED_PORT` and
+`SHUNTBAR_SEED_TOKEN` environment variables (pass them with simctl's
+`SIMCTL_CHILD_` prefix) to save settings without typing.
+
+The project file is written by hand. It uses Xcode folder-synchronized
+groups, so a new Swift file in `iOS/App`, `iOS/Widget` or `iOS/Shared` joins
+its targets without a project edit. `iOS/Shared` builds into both targets.
 
 ## Start at login
 
