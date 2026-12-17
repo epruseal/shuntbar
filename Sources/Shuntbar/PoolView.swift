@@ -8,27 +8,70 @@ struct PoolView: View {
     var showsWindowButton = true
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismiss) private var dismiss
+    /// Natural height of the scrollable part below the header.
+    @State private var contentHeight: CGFloat = 0
+    /// Height of everything except the scrollable part.
+    @State private var chromeHeight: CGFloat = 0
+    /// Tallest window content height that fits on the screen.
+    @State private var screenLimit: CGFloat = .greatestFiniteMagnitude
+    @State private var totalHeight: CGFloat = 0
+
+    private static let padding: CGFloat = 12
+    private static let spacing: CGFloat = 8
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            header
-            Divider()
-            switch store.state {
-            case .unconfigured:
-                unconfigured
-            case .failed(let message):
-                failed(message)
-            case .loaded(let pool):
-                providers(pool)
+        VStack(alignment: .leading, spacing: Self.spacing) {
+            VStack(alignment: .leading, spacing: Self.spacing) {
+                header
+                Divider()
             }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                chromeHeight = $0 + Self.spacing + 2 * Self.padding
+            }
+            ScrollView(.vertical) {
+                content
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                        contentHeight = $0
+                    }
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(height: listHeight)
         }
-        .padding(12)
+        .padding(Self.padding)
         .frame(width: 400)
-        // Pin the height to the content. With a flexible height the
-        // menu bar panel keeps an earlier, larger size and centers the
-        // content in it, which leaves empty bands above and below.
+        // Pin the height to the content, so the view never stretches to
+        // fill a window that is too tall.
         .fixedSize(horizontal: false, vertical: true)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+            totalHeight = $0
+        }
+        // The window does not follow the view on its own: the menu bar
+        // panel keeps an earlier, larger size. Fit it to the view.
+        .background(
+            WindowFitter(height: totalHeight) { limit in
+                if screenLimit != limit { screenLimit = limit }
+            }
+        )
         .onAppear { store.refreshNow() }
+    }
+
+    /// The list shows in full unless the window would not fit on the
+    /// screen; then it scrolls.
+    private var listHeight: CGFloat {
+        min(contentHeight, max(screenLimit - chromeHeight, 80))
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch store.state {
+        case .unconfigured:
+            unconfigured
+        case .failed(let message):
+            failed(message)
+        case .loaded(let pool):
+            providers(pool)
+        }
     }
 
     private var header: some View {

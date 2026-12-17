@@ -15,5 +15,7 @@ let package = Package(
         .target(name: "ShuntCore"),
         .executableTarget(name: "Shuntbar", dependencies: ["ShuntCore"]),
         .testTarget(name: "ShuntCoreTests", dependencies: ["ShuntCore"]),
+        // macOS-only checks for the app target, for example window fitting.
+        .testTarget(name: "ShuntbarTests", dependencies: ["Shuntbar"]),
     ]
 )
