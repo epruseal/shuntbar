@@ -127,4 +127,27 @@ final class PoolFormatTests: XCTestCase {
         let provider = try JSONDecoder().decode(ProviderPool.self, from: Data(json.utf8))
         XCTAssertEqual(provider.sortedAccounts.map(\.name), ["b", "a", "c"])
     }
+
+    func testUsageWindowsOrderAndSkipMissing() throws {
+        let a = try account([
+            "utilization_5h": 0.25, "reset_5h": 100,
+            "utilization_7d_oi": 0.5,
+            "quota_buckets": [
+                ["label": "Claude + GPT Models \u{00B7} weekly", "remaining": 0.25, "reset_time": "1970-01-01T00:01:40Z"],
+                ["label": "Gemini Models \u{00B7} 5h"],
+            ],
+        ])
+        XCTAssertEqual(a.usageWindows, [
+            UsageWindow(label: "5h", utilization: 0.25, reset: 100),
+            UsageWindow(label: "7d Fable", utilization: 0.5, reset: nil),
+            UsageWindow(label: "Claude + GPT \u{00B7} weekly", utilization: 0.75, reset: 100),
+        ])
+        XCTAssertEqual(a.peakWindow?.label, "Claude + GPT \u{00B7} weekly")
+    }
+
+    func testPeakWindowTieKeepsFirstAndEmptyIsNil() throws {
+        let a = try account(["utilization_5h": 0.4, "utilization_7d": 0.4])
+        XCTAssertEqual(a.peakWindow?.label, "5h")
+        XCTAssertNil(try account().peakWindow)
+    }
 }

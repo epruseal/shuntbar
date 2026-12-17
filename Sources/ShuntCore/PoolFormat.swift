@@ -75,6 +75,51 @@ extension Account {
     }
 }
 
+/// One quota window of an account that the server reported a utilization
+/// for.
+public struct UsageWindow: Equatable, Sendable {
+    public let label: String
+    /// Used fraction; 1.0 is full.
+    public let utilization: Double
+    /// Unix seconds, or nil when the server sent no reset time.
+    public let reset: Int?
+
+    public init(label: String, utilization: Double, reset: Int?) {
+        self.label = label
+        self.utilization = utilization
+        self.reset = reset
+    }
+}
+
+extension Account {
+    /// The windows with a utilization, in display order: 5h, 7d, 7d Fable,
+    /// then `quota_buckets` with their short labels.
+    public var usageWindows: [UsageWindow] {
+        var windows: [UsageWindow] = []
+        func add(_ label: String, _ utilization: Double?, _ reset: Int?) {
+            if let utilization {
+                windows.append(UsageWindow(label: label, utilization: utilization, reset: reset))
+            }
+        }
+        add("5h", utilization5h, reset5h)
+        add("7d", utilization7d, reset7d)
+        add("7d Fable", utilization7dOi, reset7dOi)
+        for bucket in quotaBuckets ?? [] {
+            add(PoolFormat.bucketLabel(bucket.label), bucket.utilization, bucket.resetEpoch)
+        }
+        return windows
+    }
+
+    /// The fullest window, for compact views that show one bar per account.
+    /// The first one wins a tie.
+    public var peakWindow: UsageWindow? {
+        usageWindows.reduce(nil) { best, window in
+            guard let best else { return window }
+            return window.utilization > best.utilization ? window : best
+        }
+    }
+}
+
 extension ProviderPool {
     /// Accounts in selection order: priority, then name.
     public var sortedAccounts: [Account] {

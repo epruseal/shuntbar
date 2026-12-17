@@ -1,0 +1,412 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+		9CAB127FA432C2EEDEDA375D /* ShuntCore in Frameworks */ = {isa = PBXBuildFile; productRef = A8464D9B11A23BF7C3220426; };
+		6FDBE50C4D71358305DFFF2D /* ShuntCore in Frameworks */ = {isa = PBXBuildFile; productRef = BAC5EC343320FDADCA8EB804; };
+		DB67233829E442DF7A4B17F2 /* ShuntbarWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 958D720107CA1AB2AAC501C2; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9C21FA46245A40D1EFE08ECE = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 041FB6172F444B45AB629A06;
+			proxyType = 1;
+			remoteGlobalIDString = 9F26A5DA83D5B4F58E2A949B;
+			remoteInfo = ShuntbarWidget;
+		};
+		D88A82C2D065D0753BB11D38 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DB67233829E442DF7A4B17F2,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D1CF574C7525B4A50DF883DD /* Shuntbar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Shuntbar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		958D720107CA1AB2AAC501C2 /* ShuntbarWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShuntbarWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4FEF6F252B778A63559F623B /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		A44FB278DCF79EA2DFDDF5F3 /* Widget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		B2734E07DCCBFA9AA989ECDE /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		ECC3882F06E3340E66EB37A6 /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		12440A06E5760FD31DCB8B62 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9CAB127FA432C2EEDEDA375D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C90833DA1D31B453BDD6141C = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FDBE50C4D71358305DFFF2D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1C643CCCCE5E52DA99A48B7 = {
+			isa = PBXGroup;
+			children = (
+				4FEF6F252B778A63559F623B,
+				A44FB278DCF79EA2DFDDF5F3,
+				B2734E07DCCBFA9AA989ECDE,
+				ECC3882F06E3340E66EB37A6,
+				CD7F7A4021366556E9D23ACC,
+			);
+			sourceTree = "<group>";
+		};
+		CD7F7A4021366556E9D23ACC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D1CF574C7525B4A50DF883DD,
+				958D720107CA1AB2AAC501C2,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1CAE85125646CC7B67B355E0 /* Shuntbar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 997E6A35D9194F5EC6C4605D;
+			buildPhases = (
+				063E5EF81FDB56CA7A22CCC9,
+				12440A06E5760FD31DCB8B62,
+				ADAAAC2B622E25E47CF805FB,
+				D88A82C2D065D0753BB11D38,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7CE179AB46ADB29F7DA2CCF0,
+			);
+			fileSystemSynchronizedGroups = (
+				4FEF6F252B778A63559F623B,
+				B2734E07DCCBFA9AA989ECDE,
+			);
+			name = Shuntbar;
+			packageProductDependencies = (
+				A8464D9B11A23BF7C3220426,
+			);
+			productName = Shuntbar;
+			productReference = D1CF574C7525B4A50DF883DD;
+			productType = "com.apple.product-type.application";
+		};
+		9F26A5DA83D5B4F58E2A949B /* ShuntbarWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A47F60BA7C9DAFE7E5AED21D;
+			buildPhases = (
+				B131FF153A93369F5B32BE26,
+				C90833DA1D31B453BDD6141C,
+				ECF1E5EB8920E3F1437E3DDB,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A44FB278DCF79EA2DFDDF5F3,
+				B2734E07DCCBFA9AA989ECDE,
+			);
+			name = ShuntbarWidget;
+			packageProductDependencies = (
+				BAC5EC343320FDADCA8EB804,
+			);
+			productName = ShuntbarWidget;
+			productReference = 958D720107CA1AB2AAC501C2;
+			productType = "com.apple.product-type.app-extension";
+		};
+		041FB6172F444B45AB629A06 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					1CAE85125646CC7B67B355E0 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					9F26A5DA83D5B4F58E2A949B = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 023CD9B4CBA43EDD02B8E052;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1C643CCCCE5E52DA99A48B7;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				14DAB37BA4326A2D9B89E362 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CD7F7A4021366556E9D23ACC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1CAE85125646CC7B67B355E0,
+				9F26A5DA83D5B4F58E2A949B,
+			);
+		};
+		ADAAAC2B622E25E47CF805FB = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ECF1E5EB8920E3F1437E3DDB = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		063E5EF81FDB56CA7A22CCC9 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B131FF153A93369F5B32BE26 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7CE179AB46ADB29F7DA2CCF0 = {
+			isa = PBXTargetDependency;
+			target = 9F26A5DA83D5B4F58E2A949B;
+			targetProxy = 9C21FA46245A40D1EFE08ECE;
+		};
+		19F7A3DAB983EE12C8B88716 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		028AFC4C4942B808CB456474 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7ADD0A8B7B898098EC3305BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Shuntbar;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.4.3;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shuntbar.ios;
+				PRODUCT_NAME = Shuntbar;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0D553707D760AB6C7A9D760C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Shuntbar;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.4.3;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shuntbar.ios;
+				PRODUCT_NAME = Shuntbar;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F03161714F2165B94C6DFAAD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Widget.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Shuntbar Widget";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.4.3;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shuntbar.ios.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D478CF62CE1B20B34BBDCB9B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Widget.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Widget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Shuntbar Widget";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.4.3;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shuntbar.ios.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		023CD9B4CBA43EDD02B8E052 /* Build configuration list for PBXProject "Shuntbar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				19F7A3DAB983EE12C8B88716 /* Debug */,
+				028AFC4C4942B808CB456474 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		997E6A35D9194F5EC6C4605D /* Build configuration list for PBXNativeTarget "Shuntbar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7ADD0A8B7B898098EC3305BF /* Debug */,
+				0D553707D760AB6C7A9D760C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A47F60BA7C9DAFE7E5AED21D /* Build configuration list for PBXNativeTarget "ShuntbarWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F03161714F2165B94C6DFAAD /* Debug */,
+				D478CF62CE1B20B34BBDCB9B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		14DAB37BA4326A2D9B89E362 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+		A8464D9B11A23BF7C3220426 /* ShuntCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 14DAB37BA4326A2D9B89E362;
+			productName = ShuntCore;
+		};
+		BAC5EC343320FDADCA8EB804 /* ShuntCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 14DAB37BA4326A2D9B89E362;
+			productName = ShuntCore;
+		};
+	};
+	rootObject = 041FB6172F444B45AB629A06 /* Project object */;
+}
