@@ -1,5 +1,6 @@
 import AppKit
 import ServiceManagement
+import ShuntCore
 import SwiftUI
 
 struct SettingsView: View {
@@ -61,7 +62,7 @@ struct SettingsView: View {
             // unless activated explicitly.
             NSApp.activate(ignoringOtherApps: true)
             if !tokenLoaded {
-                token = Keychain.loadToken() ?? ""
+                token = Keychain.standard.loadToken() ?? ""
                 tokenLoaded = true
             }
             // The user may have changed the login item in System Settings.
@@ -70,7 +71,7 @@ struct SettingsView: View {
     }
 
     private func apply() {
-        guard Keychain.saveToken(token) else {
+        guard Keychain.standard.saveToken(token) else {
             saveError = "Could not write the token to the Keychain."
             return
         }
