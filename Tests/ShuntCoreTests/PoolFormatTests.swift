@@ -150,4 +150,45 @@ final class PoolFormatTests: XCTestCase {
         XCTAssertEqual(a.peakWindow?.label, "5h")
         XCTAssertNil(try account().peakWindow)
     }
+
+    func testMostUsedAccountsOrder() throws {
+        func row(_ name: String, _ priority: Int, _ extra: String = "") -> String {
+            """
+            {"name":"\(name)","priority":\(priority),"disabled":false,"available":true,\
+            "near_quota":false,"has_state":true\(extra)}
+            """
+        }
+        let json = """
+        {"providers":[
+          {"provider":"anthropic","auth":null,"accounts":[
+            \(row("low", 1, ",\"utilization_5h\":0.1")),
+            \(row("tieB", 3, ",\"utilization_7d\":0.5")),
+            \(row("tieA", 2, ",\"utilization_5h\":0.5,\"utilization_7d\":0.2")),
+            {"name":"off","priority":4,"disabled":true,"available":false,"near_quota":false,
+             "has_state":true,"utilization_5h":0.99},
+            \(row("none", 5))
+          ]},
+          {"provider":"codex","auth":null,"accounts":[
+            \(row("high", 1, ",\"utilization_7d\":0.9")),
+            \(row("tieC", 2, ",\"utilization_5h\":0.5"))
+          ]}
+        ]}
+        """
+        let pool = try JSONDecoder().decode(PoolResponse.self, from: Data(json.utf8))
+        // Disabled "off" and window-less "none" drop out. Equal peaks keep
+        // provider order, then selection order.
+        XCTAssertEqual(pool.mostUsedAccounts.map(\.name), ["high", "tieA", "tieB", "tieC", "low"])
+        XCTAssertEqual(pool.enabledAccounts.map(\.name), ["low", "tieA", "tieB", "none", "high", "tieC"])
+    }
+
+    func testMostUsedAccountsEmpty() throws {
+        let json = """
+        {"providers":[{"provider":"anthropic","auth":null,"accounts":[
+          {"name":"a","priority":1,"disabled":false,"available":true,"near_quota":false,"has_state":false}
+        ]}]}
+        """
+        let pool = try JSONDecoder().decode(PoolResponse.self, from: Data(json.utf8))
+        XCTAssertEqual(pool.enabledAccounts.count, 1)
+        XCTAssertTrue(pool.mostUsedAccounts.isEmpty)
+    }
 }

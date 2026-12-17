@@ -10,6 +10,14 @@ struct PoolWidgetContent: View {
     let family: WidgetFamily
 
     var body: some View {
+        if family == .accessoryRectangular {
+            LockScreenPoolContent(entry: entry)
+        } else {
+            homeScreenBody
+        }
+    }
+
+    private var homeScreenBody: some View {
         VStack(alignment: .leading, spacing: 4) {
             header(hidden: hiddenCount)
             switch entry.content {
@@ -53,19 +61,12 @@ struct PoolWidgetContent: View {
 
     private var hiddenCount: Int {
         guard case .loaded(let pool) = entry.content else { return 0 }
-        return max(rows(pool).count - rowLimit, 0)
-    }
-
-    /// Enabled accounts in provider order, then selection order.
-    private func rows(_ pool: PoolResponse) -> [Account] {
-        pool.providers.flatMap { provider in
-            provider.sortedAccounts.filter { !$0.disabled }
-        }
+        return max(pool.enabledAccounts.count - rowLimit, 0)
     }
 
     @ViewBuilder
     private func accounts(_ pool: PoolResponse) -> some View {
-        let all = rows(pool)
+        let all = pool.enabledAccounts
         let shown = all.prefix(rowLimit)
         VStack(alignment: .leading, spacing: family == .systemSmall ? 5 : 4) {
             ForEach(Array(shown.enumerated()), id: \.offset) { _, account in
@@ -147,5 +148,107 @@ struct PoolWidgetContent: View {
             .fill(account.statusSummary.kind.color)
             .frame(width: 6, height: 6)
             .accessibilityLabel(account.statusSummary.text)
+    }
+}
+
+/// The Lock Screen (`accessoryRectangular`) body. The Lock Screen draws
+/// widgets in a single tint, so nothing here depends on color: the bars use
+/// the foreground style and opacity only, and there are no status dots.
+struct LockScreenPoolContent: View {
+    let entry: PoolEntry
+
+    /// The most rows under the header. The Lock Screen can use a larger
+    /// text size, so the view drops to fewer rows when these do not fit.
+    static let rowLimit = 3
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            ForEach((1...Self.rowLimit).reversed(), id: \.self) { rows in
+                content(rows: rows)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func content(rows: Int) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            switch entry.content {
+            case .unconfigured:
+                header(hidden: 0)
+                note("Set up in Shuntbar")
+            case .failed(let text):
+                header(hidden: 0)
+                note(text)
+            case .loaded(let pool):
+                let ranked = pool.mostUsedAccounts
+                header(hidden: max(ranked.count - rows, 0))
+                if ranked.isEmpty {
+                    note("No usage data")
+                } else {
+                    ForEach(Array(ranked.prefix(rows).enumerated()), id: \.offset) { _, account in
+                        row(account)
+                    }
+                }
+            }
+        }
+    }
+
+    private func header(hidden: Int) -> some View {
+        HStack(spacing: 3) {
+            Text("Shunt").fontWeight(.bold)
+            if hidden > 0 {
+                Text("+\(hidden)")
+            }
+            Spacer(minLength: 0)
+            Text(entry.date, style: .time)
+        }
+        .font(.caption2)
+        .lineLimit(1)
+        .widgetAccentable()
+    }
+
+    private func note(_ text: String) -> some View {
+        Text(text)
+            .font(.caption2)
+            .lineLimit(2)
+            .minimumScaleFactor(0.8)
+    }
+
+    private func row(_ account: Account) -> some View {
+        let fraction = account.peakWindow?.utilization ?? 0
+        return HStack(spacing: 4) {
+            Text(account.name)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            MonochromeBar(fraction: fraction)
+                .frame(width: 26, height: 4)
+            // The hidden "100%" reserves the widest value, so the bars of
+            // all rows line up.
+            ZStack(alignment: .trailing) {
+                Text("100%").hidden()
+                Text(fraction, format: .percent.precision(.fractionLength(0)))
+            }
+            .monospacedDigit()
+            .fixedSize()
+        }
+        .font(.caption2)
+    }
+}
+
+/// A meter drawn with the foreground style only, for the tinted Lock Screen.
+struct MonochromeBar: View {
+    let fraction: Double
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Capsule().fill(.primary.opacity(0.25))
+                Capsule()
+                    .fill(.primary)
+                    .frame(width: geometry.size.width * min(max(fraction, 0), 1))
+            }
+        }
+        .accessibilityElement()
+        .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
     }
 }

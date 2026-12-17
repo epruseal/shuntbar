@@ -76,7 +76,11 @@ Press **Apply** to save the token and refresh immediately.
 
 `iOS/Shuntbar.xcodeproj` holds an iOS 27.2 app and a WidgetKit extension.
 The app shows the same pool view as the menu bar app, with pull to refresh.
-The widget comes in small and medium sizes. It fetches the pool when
+The widget comes in small and medium sizes for the home screen and a
+rectangular size for the Lock Screen. The Lock Screen size shows up to three
+most used accounts, each with the fullest usage window as a bar and a
+percentage, and the update time. It uses no color, because the Lock Screen
+draws widgets in one tint. The widget fetches the pool when
 WidgetKit asks for a timeline, then asks again after about 15 minutes; it
 does not poll live. Saving the settings reloads the widget at once.
 

@@ -23,7 +23,7 @@ struct PoolWidget: Widget {
         }
         .configurationDisplayName("Shunt Pool")
         .description("Usage of the shunt account pool.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }
 

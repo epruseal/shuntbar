@@ -129,6 +129,28 @@ extension ProviderPool {
     }
 }
 
+extension PoolResponse {
+    /// Enabled accounts in display order: provider order, then selection
+    /// order.
+    public var enabledAccounts: [Account] {
+        providers.flatMap { provider in
+            provider.sortedAccounts.filter { !$0.disabled }
+        }
+    }
+
+    /// Enabled accounts that have a usage window, fullest peak window first.
+    /// Equal peaks keep the display order. The Lock Screen widget shows the
+    /// first few of these.
+    public var mostUsedAccounts: [Account] {
+        enabledAccounts.enumerated()
+            .compactMap { index, account in
+                account.peakWindow.map { (index, account, $0.utilization) }
+            }
+            .sorted { ($1.2, $0.0) < ($0.2, $1.0) }
+            .map(\.1)
+    }
+}
+
 public enum PoolFormat {
     /// "45m", "2h 5m" or "3d 4h". Durations under a minute show as "1m".
     public static func shortDuration(_ seconds: Int) -> String {
