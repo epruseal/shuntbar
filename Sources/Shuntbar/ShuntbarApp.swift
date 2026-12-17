@@ -1,4 +1,5 @@
 import AppKit
+import ShuntCore
 import SwiftUI
 
 @main

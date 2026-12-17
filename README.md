@@ -44,6 +44,21 @@ open /Applications/Shuntbar.app
 `make test` runs the unit tests. `make run` builds and launches the bundle
 from the working directory.
 
+## Layout
+
+- `Sources/ShuntCore`: the platform-neutral library. It holds the response
+  models, `PoolClient`, `PoolStore`, the Keychain token store and the display
+  rules. It builds for macOS 14 and iOS 27.2 and has no UI code.
+- `Sources/Shuntbar`: the macOS menu bar app. It depends on `ShuntCore`.
+- `Tests/ShuntCoreTests`: unit tests for `ShuntCore`.
+
+To check that `ShuntCore` still compiles for iOS (needs Xcode with the iOS
+27.2 SDK; CI does not run this step):
+
+```sh
+xcodebuild -scheme ShuntCore -destination 'generic/platform=iOS Simulator' build
+```
+
 ## Configure
 
 Click the menu bar icon, open Settings (gear button), then set:
